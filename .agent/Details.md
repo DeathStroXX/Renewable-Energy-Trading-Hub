@@ -92,28 +92,38 @@ pip install -r requirements.txt
 
 ---
 
-## ⏳ Phase 2: Data Acquisition — PENDING USER ACTION
+## ✅ Phase 2: Data Acquisition — COMPLETE
 
 ### Decision Log
 - **Data Source Chosen:** Kaggle "Wind Turbine Scada Dataset" (T1.csv)
 - **Reason:** Contains real measured `LV ActivePower (kW)` values from an actual turbine sensor — critical for SARIMA accuracy.
 - **Rejected Alternative:** Open-Meteo API — provides wind speed only; power output would have to be simulated via a power curve formula (less accurate for forecasting).
 
-### ⚠️ Action Required
-User must:
-1. Download `T1.csv` from: https://www.kaggle.com/datasets/berkerisen/wind-turbine-scada-dataset
-2. Place file at: `data/raw/T1.csv`
-3. Notify assistant to proceed
+### Validation Results
+- **File:** `data/raw/T1.csv` (3.97 MB)
+- **Rows:** 50,530
+- **Columns:** `Date/Time`, `LV ActivePower (kW)`, `Wind Speed (m/s)`, `Theoretical_Power_Curve (KWh)`, `Wind Direction (°)`
+- **Date range:** 01 01 2018 00:00 → 31 12 2018 23:50 (10-minute intervals)
+- **Date format:** `%d %m %Y %H:%M`
 
 ---
 
-## ⏳ Phase 3: Data Generation — NOT STARTED
+## ✅ Phase 3: Data Generation — COMPLETE
 
-**Planned:** `scripts/generate_trades.py`
-- Read dates from `T1.csv`
-- Generate 20–50 synthetic trades per day
-- Add metadata: Client, Region, Regulatory Zone, Compliance Status, Price, Volume
+### Script: `scripts/generate_trades.py`
+- Reads distinct dates from `data/raw/T1.csv`
+- Generates 20–50 random trades per day
 - Output: `data/processed/energy_trades.csv`
+
+### Generation Results
+- **Total trades:** 12,523
+- **Trading days:** 356
+- **Date range:** 2018-01-01 to 2018-12-31
+- **Clients (6):** Iberdrola, RWE, Enel, Vattenfall, Orsted, E.ON
+- **Regions (4):** EU-North (Sweden), EU-Central (Germany), EU-South (Italy), EU-West (France)
+- **Regulatory Zones:** Zone-A (North), Zone-B (others)
+- **Columns (8):** Trade_ID, Trade_Date, Client_Name, Region, Regulatory_Zone, Compliance_Status, Volume_MWh, Price_EUR_MWh
+- **Compliance split:** ~60% Compliant, ~20% Missing Documentation, ~20% Under Review
 
 ---
 
